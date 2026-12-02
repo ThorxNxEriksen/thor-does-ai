@@ -31,7 +31,7 @@ points `statusLine` at it. Running it again updates the copy.
      effort (yellow when it isn't the model's normal one: medium for Fable, high for the rest),
      context % and window size, git branch (protected branches `main`/`master`/`prod`/`production`
      in bold red).
-   - Context %: default colour below 45, yellow from 45, red from 60. Change the `45 60` passed to
+   - Context %: default colour below 30, yellow from 30, red from 40. Change the `30 40` passed to
      `color_pct` in the script to move them.
    - Line 2: the profile name (from a `~/.claude-<name>` directory), then 5-hour usage (red from
      75%) and 7-day usage (red from 90%) with their reset times.

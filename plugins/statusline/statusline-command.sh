@@ -61,9 +61,9 @@ fi
 
 # Line 1: model - effort | ctx% - variant | branch
 # Line 2: profile | 5h | 7d
-# colored: model (see above), ctx% (grey / yellow 45 / red 60), 5h% (red 75), 7d% (red 90), branch (magenta)
+# colored: model (see above), ctx% (grey / yellow 30 / red 40), 5h% (red 75), 7d% (red 90), branch (magenta)
 
-LINE1="${MC}${MODEL_SHORT}${RESET}${EFFORT_SEG} | $(color_pct "$PCT" 45 60) - ${VARIANT}"
+LINE1="${MC}${MODEL_SHORT}${RESET}${EFFORT_SEG} | $(color_pct "$PCT" 30 40) - ${VARIANT}"
 
 # Branch to the right of line 1, as "current -> target"
 # target = whatever this branch was cut from (per its reflog), else the repo's default branch
