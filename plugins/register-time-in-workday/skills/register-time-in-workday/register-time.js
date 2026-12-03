@@ -8,12 +8,16 @@
 //           Nothing is saved. Returns what would be saved and what the day already holds.
 //   project searched in the Time Type picker; it must match exactly one bookable item.
 //   again   true to allow a second entry on a project the day already has.
+// Or { check: ['YYYY-MM-DD', ...] } to only read days back (total, entries, page errors). Read-only.
 async (page) => page.evaluate(async (input) => {
   const path = location.pathname.match(/^\/([^/]+)\/d\/(task\/[^/]+)\.htmld$/);
   if (!path) throw new Error('Open Enter My Time first: the address must look like /<tenant>/d/task/<id>.htmld');
   const [, tenant, task] = path;
-  if (!input?.entries?.length) throw new Error('No entries given');
-  for (const e of input.entries) {
+  if (!input?.entries?.length && !input?.check?.length) throw new Error('No entries given');
+  for (const date of input.check ?? []) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Bad date "${date}": use YYYY-MM-DD`);
+  }
+  for (const e of input.entries ?? []) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date ?? '')) throw new Error(`Bad date "${e.date}": use YYYY-MM-DD`);
     if (!(Number(e.hours) > 0)) throw new Error(`Bad hours "${e.hours}" for ${e.date}`);
     if (!String(e.project ?? '').trim()) throw new Error(`No project for ${e.date}`);
@@ -67,6 +71,18 @@ async (page) => page.evaluate(async (input) => {
     }
     throw new Error(`${date} is more than 10 weeks from today`);
   };
+
+  // Read days back: total, entries, and the week's page errors (a missing mandatory comment or a
+  // day over its scheduled hours including time off shows up only here, not at OK).
+  const readBack = async (dates) => {
+    const days = [];
+    for (const date of [...new Set(dates)]) {
+      const { total, entries, pageErrors } = await weekOf(date);
+      days.push({ date, total, entries, pageErrors });
+    }
+    return days;
+  };
+  if (input.check?.length) return { days: await readBack(input.check) };
 
   const results = [];
   for (const e of input.entries) {
@@ -123,12 +139,5 @@ async (page) => page.evaluate(async (input) => {
   }
 
   if (input.dryRun) return { dryRun: true, wouldSave: results };
-  // Read every touched day back: its total, its entries, and the week's page errors
-  // (a missing mandatory comment or a day over its limit shows up only here, not at OK).
-  const days = [];
-  for (const date of [...new Set(input.entries.map(e => e.date))]) {
-    const { total, entries, pageErrors } = await weekOf(date);
-    days.push({ date, total, entries, pageErrors });
-  }
-  return { saved: results, days };
+  return { saved: results, days: await readBack(input.entries.map(e => e.date)) };
 }, /* INPUT */ { dryRun: true, entries: [] })
