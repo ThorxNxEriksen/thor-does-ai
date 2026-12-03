@@ -42,8 +42,9 @@ no screenshots, about a second per call. Clicking through the UI is the fallback
    Workday matched, and `dayHadBefore`, what the day already holds.
 4. **Save.** When the user confirms, run it again with `dryRun: false`.
 5. **Report** `days`: each day's total, its entries, and `pageErrors`. A page error (missing
-   mandatory comment, a day over its scheduled hours including time off) means the week can't be
-   submitted until it's fixed. Workday doesn't report these at save time.
+   mandatory comment, a day with absence whose hours plus absence exceed the scheduled day) means
+   the week can't be submitted until it's fixed. Workday doesn't report these at save time. Hours
+   alone may go past a normal day; only absence on the same day caps them.
 6. **Hours collide with absence.** Only when a page error reads like "The total reported hours
    (including Time Off) cannot be more than your daily scheduled hours on <date>": the day has
    absence booked, and the new hours plus that absence exceed the day. Tell the user, and ask
