@@ -73,7 +73,7 @@ async (page) => page.evaluate(async (input) => {
   };
 
   // Read days back: total, entries, and the week's page errors (a missing mandatory comment or a
-  // day over its scheduled hours including time off shows up only here, not at OK).
+  // day with absence whose hours plus absence exceed the scheduled day shows up only here, not at OK).
   const readBack = async (dates) => {
     const days = [];
     for (const date of [...new Set(dates)]) {
