@@ -44,6 +44,12 @@ no screenshots, about a second per call. Clicking through the UI is the fallback
 5. **Report** `days`: each day's total, its entries, and `pageErrors`. A page error (missing
    mandatory comment, a day over its scheduled hours including time off) means the week can't be
    submitted until it's fixed. Workday doesn't report these at save time.
+6. **Hours collide with absence.** Only when a page error reads like "The total reported hours
+   (including Time Off) cannot be more than your daily scheduled hours on <date>": the day has
+   absence booked, and the new hours plus that absence exceed the day. Tell the user, and ask
+   whether to remove that day's absence. If they agree, use the `remove-absence-from-workday` skill
+   in this plugin for that date, then run the script with `{ check: ['<date>'] }` to confirm the
+   error is gone. Without that error, don't load the absence skill.
 
 The script stops with a message instead of guessing: a project number matching zero or several
 items, a day without Enter Time (a submitted or locked week), a dialog that looks different, a

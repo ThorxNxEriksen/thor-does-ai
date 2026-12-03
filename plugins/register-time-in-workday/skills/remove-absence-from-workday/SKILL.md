@@ -11,9 +11,10 @@ again. Never click twice because nothing seemed to happen.
 
 ## Before you start
 
-0. **Private notes.** The plugin's author keeps their tenant URL, project ids, comment conventions
-   and the network calls behind each step in `~/dev/claude-perfection/docs/workday.md` and
-   `workday-network.md`. If those files exist, read them first and don't ask for what they hold.
+0. **The user's own notes.** If the user's CLAUDE.md or memory points to notes about their Workday
+   (tenant URL, absence types), read them first and don't ask for what they hold. When
+   `register-time-in-workday` sent you here, the user is already signed in and has agreed to remove
+   that one day: skip Steps 1 and go to My Stuff → Absence.
 1. **Browser.** The Playwright MCP launches its own browser with its own profile. It cannot attach
    to the user's already-open Firefox. Chrome and Edge can attach only with the MCP's
    `--extension` mode. Say this if the user expects their own window. If the browser fails to
